@@ -1,0 +1,383 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Registered Wearly user account profile and regional settings.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the account owner."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "User display name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254,
+          "description": "Verified account email address (PII, owner-only)."
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 1024,
+          "description": "Optional profile avatar URL."
+        },
+        "region": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 16,
+          "pattern": "^[A-Z]{2,10}$",
+          "description": "User-selected shopping region code (e.g. US, UK, EU, CA, AU, ZA)."
+        },
+        "ageConfirmed18Plus": {
+          "type": "boolean",
+          "description": "Attestation that the user is 18 years or older."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of account creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile update."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "region",
+        "ageConfirmed18Plus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "Persistent personal fashion preference memory for a user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "preferredStyles": {
+          "type": "array",
+          "description": "Up to 15 preferred style keywords."
+        },
+        "preferredColors": {
+          "type": "array",
+          "description": "Up to 15 preferred colour keywords."
+        },
+        "likedBrands": {
+          "type": "array",
+          "description": "Up to 15 liked brand names."
+        },
+        "dislikedBrands": {
+          "type": "array",
+          "description": "Up to 15 disliked brand names."
+        },
+        "genderFocus": {
+          "type": "string",
+          "enum": ["all", "menswear", "womenswear", "unisex"],
+          "maxLength": 20,
+          "description": "Preferred fashion department focus."
+        },
+        "lifestyle": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Optional lifestyle context."
+        },
+        "budgetTier": {
+          "type": "string",
+          "enum": ["budget", "mid-range", "premium", "luxury", "flexible"],
+          "maxLength": 24,
+          "description": "Typical budget expectation."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Free-form styling notes."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "userId",
+        "preferredStyles",
+        "preferredColors",
+        "likedBrands",
+        "dislikedBrands",
+        "genderFocus",
+        "budgetTier",
+        "updatedAt"
+      ]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "A styling conversation thread belonging to a registered user.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Conversation document ID."
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140,
+          "description": "Conversation title."
+        },
+        "lastMessagePreview": {
+          "type": "string",
+          "maxLength": 280,
+          "description": "Short preview of the latest message."
+        },
+        "messageCount": {
+          "type": "integer",
+          "description": "Count of messages in the conversation."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last activity."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "title",
+        "lastMessagePreview",
+        "messageCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "A single message within a styling conversation.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Message document ID."
+        },
+        "conversationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent conversation ID."
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant"],
+          "maxLength": 16,
+          "description": "Message sender role."
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8000,
+          "description": "Message text content."
+        },
+        "hasImageAnalysis": {
+          "type": "boolean",
+          "description": "Whether the message involved transient image analysis."
+        },
+        "estimatedTotalText": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Formatted estimated outfit total if verified."
+        },
+        "outfitBreakdown": {
+          "type": "array",
+          "description": "Up to 8 numbered outfit pieces."
+        },
+        "products": {
+          "type": "array",
+          "description": "Up to 12 recommended product objects."
+        },
+        "groundingSources": {
+          "type": "array",
+          "description": "Up to 10 verified grounding source links."
+        },
+        "feedbackApplied": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Optional feedback category applied."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of message creation."
+        }
+      },
+      "required": [
+        "id",
+        "conversationId",
+        "userId",
+        "role",
+        "content",
+        "hasImageAnalysis",
+        "createdAt"
+      ]
+    },
+    "Bookmark": {
+      "title": "Bookmark",
+      "description": "Lightweight product or outfit bookmark saved from a conversation.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Bookmark document ID."
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["product", "outfit"],
+          "maxLength": 16,
+          "description": "Bookmark item type."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180,
+          "description": "Product or outfit title."
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Brand/retailer or outfit summary."
+        },
+        "priceText": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Displayed price or estimated total."
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 1024,
+          "description": "Product thumbnail path or URL."
+        },
+        "productUrl": {
+          "type": "string",
+          "maxLength": 1024,
+          "description": "Retailer destination URL."
+        },
+        "retailer": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Retailer name."
+        },
+        "brand": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Brand name."
+        },
+        "isAffiliate": {
+          "type": "boolean",
+          "description": "Whether link carries affiliate attribution."
+        },
+        "outfitItems": {
+          "type": "array",
+          "description": "Optional list of outfit breakdown pieces."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when bookmarked."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "type",
+        "title",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private user account profile document, accessible strictly by the authenticated owner."
+    },
+    "/users/{userId}/preferences/{prefId}": {
+      "schema": {
+        "$ref": "#/entities/UserPreferences"
+      },
+      "description": "Persistent fashion preference memory profile for the user."
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": {
+        "$ref": "#/entities/Conversation"
+      },
+      "description": "Styling conversation metadata owned by the user."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": {
+        "$ref": "#/entities/Message"
+      },
+      "description": "Messages belonging to a user's styling conversation."
+    },
+    "/users/{userId}/bookmarks/{bookmarkId}": {
+      "schema": {
+        "$ref": "#/entities/Bookmark"
+      },
+      "description": "Saved product and outfit bookmarks owned by the user."
+    }
+  }
+}

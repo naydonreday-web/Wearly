@@ -1,0 +1,704 @@
+WEARLY
+Product Requirements Document (PRD)
+Version: 1.0 — Draft for approval
+Date: 30 November 2026
+Product: AI Fashion Intelligence Platform
+Platform: Progressive Web App (PWA)
+Business model: Affiliate-funded, free to use
+Status: Product direction established; final requirements validation pending
+
+───
+
+1. Executive Summary
+Wearly is an AI-powered fashion intelligence platform designed to help people discover their personal style, find complete outfits and make better fashion-shopping decisions.
+Users do not need to understand fashion terminology or know exactly what they want. They can describe an occasion, a desired appearance, a budget, a lifestyle or a visual reference. Wearly interprets that intent and turns it into practical, personalised fashion recommendations.
+The platform combines:
+• Conversational AI styling.
+• Visual fashion understanding.
+• Product discovery and shopping intelligence.
+• Complete outfit recommendations.
+• Product-quality and review analysis.
+• Personal style preference learning.
+• Context-aware shopping recommendations.
+Wearly is not intended to be another fashion catalogue, shopping marketplace or generic chatbot.
+Its central purpose is to make fashion discovery more accessible, informed and personalised.
+1.1 Product vision
+Make finding, understanding and purchasing suitable fashion products easier through intelligent, conversational fashion guidance.
+1.2 Product positioning
+Wearly — Your AI Style Buddy.
+A conversational fashion intelligence companion that helps people figure out what to wear, what suits their preferences and where to find it.
+1.3 Core product principle
+Users should be able to explain what they want naturally, without needing to understand fashion terminology.
+Wearly should translate their intent into useful, specific and wearable recommendations.
+
+───
+
+2. Problem Statement
+People frequently struggle with fashion decisions because:
+1. They know the appearance they want but cannot describe it using fashion terminology.
+2. Finding products across multiple retailers is time-consuming.
+3. Product reviews and quality information are scattered.
+4. Individual products may look attractive but fail to work together as an outfit.
+5. Recommendations often ignore budget, lifestyle and practical circumstances.
+6. Users face information overload when searching for clothing and accessories.
+7. They struggle to distinguish attractive marketing from genuinely suitable products.
+Existing shopping platforms primarily organise products around categories, brands and search terms.
+Wearly approaches the problem from the user's perspective.
+Instead of asking users to search for a specific fashion category, it allows them to describe what they need and helps them discover appropriate options.
+
+───
+
+3. Target Users
+3.1 Primary audience
+• Gen Z.
+• Younger millennials.
+• Everyday consumers who want to dress better without being fashion experts.
+3.2 Gender coverage
+Wearly must support:
+• Men's fashion.
+• Women's fashion.
+• Unisex fashion.
+The product must not assume that particular styles, colours or clothing categories belong exclusively to one gender.
+3.3 Lifestyle coverage
+Recommendations should account for different lifestyles, including:
+• Students.
+• Office workers.
+• Remote workers.
+• Travellers.
+• Active individuals.
+• Social and everyday lifestyles.
+Lifestyle is a contextual input, not a restrictive user category.
+3.4 Geographic coverage
+Wearly is intended for international use.
+Users manually specify their country or shopping region.
+The platform should prioritise products that users can realistically purchase in their selected region.
+Device-location permissions are not required.
+
+───
+
+4. Core Product Experience
+4.1 Chat-centric interface
+The AI conversation is the primary interface of Wearly.
+The platform should not rely on a conventional dashboard containing multiple navigation sections.
+Styling, product discovery, visual analysis, shopping recommendations and refinement should happen within the conversation.
+The interface must support:
+• Text conversations.
+• Product images embedded in responses.
+• Compact product cards.
+• Structured outfit breakdowns.
+• Product comparisons.
+• Image uploads.
+• Interactive feedback.
+• Contextual shopping links.
+The conversation must remain the central organising experience.
+4.2 First-time user experience
+New users should be able to:
+1. Open Wearly.
+2. Start a conversation immediately or complete optional onboarding.
+3. Describe what they want.
+4. Receive their first recommendation.
+5. Refine recommendations through feedback.
+6. Continue using the available guest experience or register.
+Onboarding must not become a barrier to discovering the product.
+4.3 Progressive preference discovery
+Wearly should learn user preferences gradually.
+Relevant preferences may include:
+• Preferred styles.
+• Preferred colours.
+• Budget expectations.
+• Likes and dislikes.
+• Preferred brands.
+• General shopping preferences.
+Users should not be required to complete a comprehensive profile before receiving recommendations.
+Body measurements and personal clothing sizes must not be required.
+
+───
+
+5. AI Styling Engine
+5.1 Primary responsibility
+The AI engine is responsible for understanding user intent and generating suitable fashion guidance.
+It must handle:
+• Conversational styling.
+• Style interpretation.
+• Outfit creation.
+• Product evaluation.
+• Image understanding.
+• Recommendation refinement.
+• Contextual fashion advice.
+5.2 User intent interpretation
+Users may communicate through:
+• Natural-language descriptions.
+• Budget requirements.
+• Lifestyle descriptions.
+• Occasion descriptions.
+• Style references.
+• Uploaded fashion images.
+• Individual product references.
+The AI should identify relevant constraints before generating recommendations.
+It should ask clarifying questions when essential information is missing, rather than inventing assumptions.
+5.3 Recommendation types
+Wearly should support three primary recommendation types.
+A. Complete outfits
+A coordinated outfit containing appropriate clothing, footwear and accessories.
+B. Individual products
+Recommendations for specific items such as shoes, jackets, bags, jewellery or watches.
+C. Styling guidance
+Advice on combining products, colours, silhouettes and existing items mentioned by the user.
+A formal wardrobe inventory or wardrobe-management system is outside the initial scope.
+5.4 Outfit quality requirements
+Every complete outfit recommendation should:
+• Match the user's request.
+• Respect stated budget constraints.
+• Have visually and practically compatible pieces.
+• Be appropriate for the intended lifestyle or situation.
+• Explain why each item was selected.
+• Identify relevant limitations.
+• Avoid presenting incomplete outfits as complete.
+5.5 Outfit presentation
+Outfits should use a numbered head-to-toe breakdown.
+For example:
+1. Top — explain its contribution to the outfit.
+2. Bottom — explain the pairing and silhouette.
+3. Footwear — explain its suitability.
+4. Accessories — explain how they complete the appearance.
+Show the estimated total cost when reliable product prices are available.
+
+───
+
+6. Visual Intelligence
+6.1 Image understanding
+Wearly must support image-based fashion analysis.
+Users should be able to upload images of:
+• Complete outfits.
+• Individual garments.
+• Footwear.
+• Accessories.
+• Fashion inspiration.
+• Products they are considering purchasing.
+The AI should identify relevant characteristics such as:
+• Clothing categories.
+• Colours.
+• Patterns.
+• Silhouettes.
+• Materials where visually identifiable.
+• Style characteristics.
+• Outfit combinations.
+• Individual product characteristics.
+The system must distinguish between visually observed information and assumptions.
+6.2 Image upload requirements
+• Maximum upload size: 5 MB per image.
+• Support common image formats.
+• Automatically convert supported formats when necessary.
+• Reject unsupported or invalid files with clear explanations.
+• Provide upload and processing feedback.
+• Delete uploaded images immediately after analysis, subject to unavoidable temporary processing by external providers.
+6.3 Visual presentation restrictions
+Wearly should use genuine product imagery from the relevant product source.
+The initial product must not generate artificial outfit renders or composite product imagery that could misrepresent what users are purchasing.
+Product images must link to the corresponding product.
+
+───
+
+7. Product Discovery and Shopping Intelligence
+7.1 Product categories
+Wearly supports fashion and relevant lifestyle products.
+Initial categories include:
+• Clothing.
+• Footwear.
+• Bags.
+• Accessories.
+• Jewellery.
+• Watches.
+• Relevant gadgets.
+• Grooming products.
+• Complementary lifestyle products.
+Product recommendations must remain relevant to the user's fashion-related request.
+7.2 Product sourcing
+Wearly should search across:
+• Official brand stores.
+• Independent retailers.
+• Online marketplaces.
+• Secondhand platforms.
+No source category should receive automatic ranking preference.
+Products should be evaluated according to their suitability for the user.
+7.3 Product information
+Where available, product recommendations should provide:
+• Product name.
+• Actual product image.
+• Brand.
+• Retailer.
+• Current listed price.
+• Product description.
+• Relevant specifications.
+• Customer rating.
+• Review information.
+• Available sizing information.
+• Availability status.
+• Product destination link.
+Missing or unverified information must be labelled accordingly.
+Wearly must not invent prices, ratings, specifications or stock availability.
+7.4 Product research depth
+Moderate research is required.
+The system should examine:
+• Product specifications.
+• Customer ratings.
+• Customer reviews.
+• Relevant product characteristics.
+The initial version does not require laboratory testing, independent material verification or comprehensive product certification.
+7.5 Product ranking
+Products must be ranked using overall suitability.
+Relevant ranking factors:
+1. Match with the user's request.
+2. Personal style preferences.
+3. Budget compatibility.
+4. Product quality signals.
+5. Availability.
+6. Practical suitability.
+Affiliate commission must never influence product suitability ranking.
+7.6 Product availability
+When a product is unavailable:
+• Clearly mark it unavailable.
+• Avoid presenting it as currently purchasable.
+• Suggest suitable alternatives where possible.
+Availability must be verified when practical.
+7.7 Seller trust
+Products from sellers whose legitimacy cannot be established may be displayed with clear seller-risk warnings.
+Wearly must not imply that a seller has been verified when verification has not occurred.
+Dangerous products and misleading sellers should be excluded.
+7.8 Product filters
+Provide basic filters:
+• Price.
+• Category.
+• Brand.
+Advanced filtering is not required for the initial release.
+7.9 Product cards
+Product recommendations should use compact visual cards.
+Each card should prioritise:
+• Product image.
+• Product name.
+• Price.
+• Brand or retailer.
+• Availability.
+• Relevant shopping action.
+Avoid excessively large cards that interrupt the conversation.
+
+───
+
+8. Recommendation Refinement
+Users must be able to refine recommendations through explicit feedback.
+The initial feedback categories should include:
+• Too expensive.
+• Wrong style.
+• Wrong colour.
+• Wrong fit or appearance.
+• Wrong brand.
+• Not suitable.
+• Other.
+The AI should use this feedback to revise subsequent recommendations.
+Feedback must not be treated as an irreversible preference unless the user indicates that it represents a lasting preference.
+
+───
+
+9. Personalisation and Memory
+Wearly should provide basic persistent fashion preference memory.
+It may remember:
+• Preferred styles.
+• Budget preferences.
+• Liked products or brands.
+• Disliked products or brands.
+• General styling preferences.
+Memory should improve recommendations over time.
+Users should be able to access, correct and delete stored preferences.
+Wearly must not build a comprehensive body-measurement profile or wardrobe inventory in the initial release.
+
+───
+
+10. Affiliate Business Model
+10.1 Revenue model
+Wearly will operate as a free-to-use affiliate-funded platform.
+Revenue will come from qualifying affiliate referrals and purchases.
+No subscription or paid membership is planned.
+10.2 Affiliate transparency
+The platform must provide:
+• A general affiliate disclosure.
+• Individual affiliate-product identification.
+• Clear information when a shopping link may generate a commission.
+Users must understand that Wearly may earn money from qualifying purchases.
+10.3 Affiliate link handling
+Affiliate links should pass through Wearly's redirect mechanism before opening the retailer.
+Requirements:
+• Preserve the correct product destination.
+• Preserve required affiliate attribution.
+• Clearly disclose affiliate relationships.
+• Avoid misleading redirects.
+• Avoid unnecessary tracking.
+• Protect users against unsafe destinations.
+Redirects must not obscure the retailer or product destination.
+10.4 Ranking independence
+Affiliate commission must not determine recommendation order.
+A suitable non-affiliate product must not be ranked lower simply because it does not generate revenue.
+
+───
+
+11. User Accounts and Access
+11.1 Guest access
+Guests should be able to experience the core product without registering.
+The selected guest trial duration is 30 minutes.
+The first recommendation should trigger an account-creation prompt.
+The exact definition of a 30-minute trial, including whether it is continuous or cumulative, must be established before implementation.
+11.2 Authentication
+Google authentication is the selected launch method.
+Apple authentication, email/password and passwordless email authentication are not required at launch.
+11.3 Registered-user experience
+The product decisions include persistent conversation history for registered users.
+Registered users should be able to:
+• Reopen previous conversations.
+• Continue previous styling discussions.
+• Access persistent preferences.
+• Manage saved information.
+Lightweight product and outfit bookmarking should be available within conversations.
+A separate collection-management system is not required.
+11.4 Guest-to-account migration
+Where practical, relevant guest preferences and conversation context should be transferable to a newly registered account, subject to user consent.
+11.5 Notifications
+Wearly will not send notifications.
+This includes:
+• Push notifications.
+• Marketing notifications.
+• Shopping reminders.
+• Price-drop alerts.
+• Fashion trend alerts.
+
+───
+
+12. Privacy and Security
+Privacy is a foundational product requirement.
+12.1 Data minimisation
+Wearly should collect only the information necessary to deliver the service.
+It must avoid unnecessary collection of:
+• Body measurements.
+• Sensitive personal information.
+• Device location.
+• Unnecessary images.
+• Unnecessary behavioural tracking.
+12.2 Image retention
+Uploaded images should be deleted immediately after analysis.
+The implementation must account for temporary copies or retention policies imposed by external AI providers.
+Wearly must not promise immediate deletion from third-party systems unless that behaviour has been verified.
+12.3 User data controls
+Users should be able to:
+• Access their personal data.
+• Export their personal data.
+• Correct their information.
+• Delete conversations.
+• Delete stored preferences.
+• Delete their accounts.
+• Request permanent deletion of applicable personal data.
+12.4 Security requirements
+Implement security by design.
+Minimum requirements:
+• HTTPS.
+• Secure authentication.
+• Secure session handling.
+• Encryption in transit.
+• Appropriate encryption at rest.
+• Access controls.
+• Rate limiting.
+• Abuse prevention.
+• Input validation.
+• Secure API-key management.
+• Protection against common web application vulnerabilities.
+• Security testing before public launch.
+12.5 Age restriction
+Wearly is an 18+ product.
+The application must communicate the age requirement and implement an appropriate age-verification or age-attestation mechanism.
+
+───
+
+13. Technical Architecture
+The final technology stack must be selected according to actual requirements rather than predetermined framework preferences.
+13.1 Architectural principles
+The architecture should prioritise:
+• Reliability.
+• Performance.
+• Privacy.
+• Low operating costs.
+• Maintainability.
+• Scalability.
+• Provider flexibility.
+13.2 AI integration
+Use a provider-independent integration layer.
+The system should support one primary multimodal model at a time, with replaceable provider adapters.
+Free AI models and APIs should be prioritised, provided they meet quality and reliability requirements.
+The integration should avoid tightly coupling the application to one AI provider.
+13.3 Product data infrastructure
+Live product search is the initial product discovery approach.
+A dedicated product database or extensive retailer API catalogue is not mandatory at launch.
+The system must be designed so that additional product sources and structured product data can be integrated later.
+13.4 Database
+Select the database based on:
+• Data structure.
+• Security.
+• Cost.
+• Performance.
+• Scalability.
+• Integration requirements.
+The final selection is an implementation decision.
+13.5 Hosting
+Prioritise reliable free-tier infrastructure initially.
+Infrastructure should be upgraded when usage, reliability or performance requirements justify the cost.
+Free-tier availability must not compromise essential security or data protection.
+13.6 AI service failures
+When AI services become unavailable:
+• Preserve accessible non-AI functionality.
+• Display a clear service-unavailable message.
+• Avoid presenting incomplete responses as successful recommendations.
+• Allow users to retry when service returns.
+
+───
+
+14. User Interface and Visual Design
+14.1 Design direction
+Wearly should have a minimalist, clean, spacious and understated premium appearance.
+14.2 Colour direction
+Primary visual direction:
+• White.
+• Slate.
+• Grey.
+• Subtle blue accents.
+The palette should support product imagery without competing with it.
+14.3 Interface characteristics
+• Generous whitespace.
+• Clear typography.
+• Minimal visual clutter.
+• Compact recommendation cards.
+• Consistent spacing.
+• Clear interactive feedback.
+• Responsive layouts.
+• Accessible contrast.
+• Mobile-first usability.
+14.4 Navigation
+The AI conversation is the primary navigation structure.
+Avoid unnecessary dashboard sections, sidebars and separate feature workspaces.
+14.5 Responsive behaviour
+The PWA must support:
+• Mobile phones.
+• Tablets.
+• Desktop browsers.
+The mobile experience must be treated as a primary use case, not a reduced desktop layout.
+
+───
+
+15. MVP Scope
+The first public version should deliver a complete, coherent core experience.
+It must not launch as a collection of unfinished placeholders.
+15.1 Required for MVP
+1. Responsive installable PWA.
+2. Chat-centric AI interface.
+3. Natural-language fashion assistance.
+4. Optional onboarding.
+5. Guest access.
+6. Google authentication.
+7. Basic persistent user preferences.
+8. Conversation history for registered users.
+9. Multimodal image analysis.
+10. Complete outfit recommendations.
+11. Individual product recommendations.
+12. Compact product cards.
+13. Product sourcing and discovery.
+14. Basic product filters.
+15. Product review and rating analysis.
+16. Product availability handling.
+17. Alternative product suggestions.
+18. Specific recommendation feedback.
+19. Lightweight product and outfit bookmarking.
+20. Affiliate link management and disclosure.
+21. User data controls.
+22. Privacy and security controls.
+23. Non-AI fallback experience.
+24. Error handling and service-status feedback.
+15.2 Explicitly excluded from MVP
+• Native Android application.
+• Native iOS application.
+• Dedicated wardrobe-management system.
+• Body measurement profiles.
+• Personal size profiles.
+• Virtual try-on.
+• AI-generated outfit renders.
+• Dedicated fashion trend engine.
+• Live weather integration.
+• Automatic location detection.
+• Push notifications.
+• Subscription plans.
+• Paid memberships.
+• Advanced product filtering.
+• Independent laboratory product testing.
+• Comprehensive retailer API integrations.
+These features may be reconsidered after the core product has been validated.
+
+───
+
+16. Quality Assurance and Testing
+The recommended release standard is full quality assurance.
+The final testing decision was not submitted during the product interrogation; this section therefore records the recommended requirement for approval.
+16.1 Functional testing
+Test:
+• Guest access.
+• Google authentication.
+• Conversation creation.
+• Conversation history.
+• Preference management.
+• Image uploads.
+• Image analysis.
+• Product discovery.
+• Outfit generation.
+• Product bookmarking.
+• Affiliate redirects.
+• Data deletion.
+16.2 AI quality testing
+Evaluate:
+• Intent understanding.
+• Outfit coherence.
+• Budget compliance.
+• Style relevance.
+• Product accuracy.
+• Review interpretation.
+• Recommendation consistency.
+• Appropriate uncertainty handling.
+• Feedback-based refinement.
+16.3 Product data testing
+Verify that:
+• Product links work.
+• Images correspond to the products.
+• Prices are not fabricated.
+• Availability claims are appropriately qualified.
+• Seller warnings are displayed correctly.
+• Affiliate disclosures are visible.
+16.4 Security testing
+Test:
+• Authentication.
+• Session management.
+• Data isolation.
+• API access controls.
+• Rate limiting.
+• Input validation.
+• Data deletion.
+• Image retention.
+• Common application vulnerabilities.
+16.5 Performance testing
+Evaluate:
+• Initial page loading.
+• Conversation responsiveness.
+• AI response time.
+• Product search performance.
+• Image processing.
+• Mobile performance.
+• Behaviour under provider failure.
+16.6 Compatibility testing
+Test current major browsers and representative mobile and desktop devices.
+
+───
+
+17. Success Metrics
+Wearly should measure whether it genuinely helps users make better fashion decisions.
+17.1 Primary product metrics
+• Successful recommendation sessions.
+• User satisfaction with recommendations.
+• Outfit acceptance rate.
+• Recommendation refinement rate.
+• Repeat usage.
+• Guest-to-account conversion.
+• Product link engagement.
+17.2 Business metrics
+• Affiliate click-through rate.
+• Qualified referral traffic.
+• Affiliate conversion rate.
+• Revenue per active user.
+• Affiliate revenue.
+• Cost per AI recommendation session.
+17.3 Quality metrics
+• Product information accuracy.
+• Broken product link rate.
+• Incorrect availability rate.
+• Recommendation relevance.
+• AI failure rate.
+• Response latency.
+• User-reported recommendation problems.
+Metrics should be collected with privacy-conscious analytics and without unnecessary personal tracking.
+
+───
+
+18. Launch Readiness Criteria
+Wearly should not be considered ready for public launch until:
+1. The core conversation experience works reliably.
+2. Users can receive coherent outfit recommendations.
+3. Product recommendations contain accurate, appropriately qualified information.
+4. Product links lead to the correct destinations.
+5. Affiliate disclosures are visible.
+6. Image analysis works on supported devices.
+7. User accounts and conversations function correctly.
+8. Privacy and deletion controls work.
+9. Guest access limits are enforced correctly.
+10. Security testing has been completed.
+11. Mobile and desktop compatibility has been tested.
+12. AI provider failures are handled gracefully.
+13. No critical unresolved bugs remain.
+14. Real users have tested the product.
+15. The team has verified that the product does not make unsupported claims about product quality, prices or availability.
+
+───
+
+19. Open Decisions and Specification Conflicts
+The following decisions must be reconciled before implementation is finalised.
+19.1 Guest access and account conversion
+Confirmed decisions:
+• Guest trial lasts 30 minutes.
+• Registration prompt appears after the first recommendation.
+• Registration removes the guest limitation.
+Still to define:
+• Does the 30-minute trial start at first use or first recommendation?
+• Is it cumulative across visits?
+• What happens to an active conversation when the trial expires?
+19.2 Registration benefits
+Two decisions require clarification:
+• Registered users have persistent conversation history and preference memory.
+• Registration should provide no additional benefits beyond removing the guest restriction.
+Proposed interpretation: registered accounts provide the persistence necessary for cross-device access, while the core styling and shopping capabilities remain identical for guests and registered users.
+This interpretation requires approval.
+19.3 Bookmarking and saved information
+Users selected lightweight bookmarking inside conversations, rather than a dedicated collection system.
+The implementation must establish whether guest bookmarks are local only and whether registered-user bookmarks persist across devices.
+19.4 Image privacy and AI providers
+Immediate image deletion is required by the product direction.
+External AI providers may have separate processing and retention policies.
+Provider selection must account for these policies. The application must communicate any limitations accurately.
+19.5 Affiliate redirects
+Redirects must support referral attribution without hiding destinations or introducing unnecessary tracking.
+The exact redirect and disclosure implementation must be validated before launch.
+19.6 Quality assurance
+Full quality assurance is recommended, but the final testing choice was not recorded.
+
+───
+
+20. Product Development Principles
+All implementation decisions should follow these principles:
+1. User intent first: Understand what the user wants before recommending products.
+2. Practicality over aesthetics alone: Recommendations must be wearable and useful.
+3. Honesty over persuasion: Never fabricate product information or exaggerate confidence.
+4. Personalisation without friction: Learn progressively rather than demanding extensive onboarding.
+5. Privacy by design: Collect and retain as little personal information as practical.
+6. Commercial neutrality: Affiliate revenue must not distort recommendations.
+7. Conversation as the core interface: Avoid unnecessary navigation and dashboard complexity.
+8. Quality over feature count: A smaller set of reliable capabilities is better than a broad collection of unfinished features.
+9. Provider independence: Avoid unnecessary dependence on a single AI provider.
+10. International usability: Support users with different shopping regions, budgets and lifestyles.
+
+───
+
+21. Final Product Definition
+Wearly is a free, conversational AI fashion intelligence platform that helps adults understand their style, discover suitable outfits and find real products from relevant retailers.
+It combines personalised styling, visual fashion analysis, product research and affiliate-supported shopping discovery in one chat-centric experience.
+Its value is not simply showing users more fashion products.
+Its value is helping users make better fashion decisions with less effort and greater confidence.
+Product promise:
+Tell Wearly what you're looking for. It helps you figure out what works, puts the outfit together and finds where to get it.

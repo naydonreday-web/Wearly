@@ -1,0 +1,253 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Connection health probe document (read-only single doc get, no list, no write)
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // =========================================================================
+    // Global Hardened Primitives
+    // =========================================================================
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidStringList(arr, maxItems, maxItemLen) {
+      return arr is list
+        && arr.size() <= maxItems
+        && (arr.size() == 0 || (arr[0] is string && arr[0].size() >= 1 && arr[0].size() <= maxItemLen));
+    }
+
+    function isValidMapList(arr, maxItems) {
+      return arr is list
+        && arr.size() <= maxItems
+        && (arr.size() == 0 || arr[0] is map);
+    }
+
+    // =========================================================================
+    // Entity Validation Blueprints
+    // =========================================================================
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'region', 'ageConfirmed18Plus', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'photoURL', 'region', 'ageConfirmed18Plus', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && isValidString(data.displayName, 1, 100)
+        && isValidString(data.email, 3, 254)
+        && (!('photoURL' in data) || isValidString(data.photoURL, 0, 1024))
+        && isValidString(data.region, 2, 16)
+        && data.region.matches('^[A-Z]{2,10}$')
+        && data.ageConfirmed18Plus is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserPreferences(data, userId) {
+      return data.keys().hasAll(['userId', 'preferredStyles', 'preferredColors', 'likedBrands', 'dislikedBrands', 'genderFocus', 'budgetTier', 'updatedAt'])
+        && data.keys().hasOnly(['userId', 'preferredStyles', 'preferredColors', 'likedBrands', 'dislikedBrands', 'genderFocus', 'lifestyle', 'budgetTier', 'notes', 'updatedAt'])
+        && isValidId(data.userId)
+        && data.userId == userId
+        && data.userId == request.auth.uid
+        && isValidStringList(data.preferredStyles, 15, 60)
+        && isValidStringList(data.preferredColors, 15, 40)
+        && isValidStringList(data.likedBrands, 15, 60)
+        && isValidStringList(data.dislikedBrands, 15, 60)
+        && data.genderFocus in ['all', 'menswear', 'womenswear', 'unisex']
+        && (!('lifestyle' in data) || isValidString(data.lifestyle, 0, 120))
+        && data.budgetTier in ['budget', 'mid-range', 'premium', 'luxury', 'flexible']
+        && (!('notes' in data) || isValidString(data.notes, 0, 500))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidConversation(data, userId, conversationId) {
+      return data.keys().hasAll(['id', 'userId', 'title', 'lastMessagePreview', 'messageCount', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'userId', 'title', 'lastMessagePreview', 'messageCount', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && data.id == conversationId
+        && isValidId(data.userId)
+        && data.userId == userId
+        && data.userId == request.auth.uid
+        && isValidString(data.title, 1, 140)
+        && isValidString(data.lastMessagePreview, 0, 280)
+        && data.messageCount is int
+        && data.messageCount >= 0
+        && data.messageCount <= 500
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMessage(data, userId, conversationId, messageId) {
+      return data.keys().hasAll(['id', 'conversationId', 'userId', 'role', 'content', 'hasImageAnalysis', 'createdAt'])
+        && data.keys().hasOnly(['id', 'conversationId', 'userId', 'role', 'content', 'hasImageAnalysis', 'estimatedTotalText', 'outfitBreakdown', 'products', 'groundingSources', 'feedbackApplied', 'createdAt'])
+        && isValidId(data.id)
+        && data.id == messageId
+        && isValidId(data.conversationId)
+        && data.conversationId == conversationId
+        && isValidId(data.userId)
+        && data.userId == userId
+        && data.userId == request.auth.uid
+        && data.role in ['user', 'assistant']
+        && isValidString(data.content, 1, 8000)
+        && data.hasImageAnalysis is bool
+        && (!('estimatedTotalText' in data) || isValidString(data.estimatedTotalText, 0, 64))
+        && (!('outfitBreakdown' in data) || isValidMapList(data.outfitBreakdown, 8))
+        && (!('products' in data) || isValidMapList(data.products, 12))
+        && (!('groundingSources' in data) || isValidMapList(data.groundingSources, 10))
+        && (!('feedbackApplied' in data) || isValidString(data.feedbackApplied, 0, 80))
+        && data.createdAt is timestamp;
+    }
+
+    function isValidBookmark(data, userId, bookmarkId) {
+      return data.keys().hasAll(['id', 'userId', 'type', 'title', 'createdAt'])
+        && data.keys().hasOnly(['id', 'userId', 'type', 'title', 'subtitle', 'priceText', 'imageUrl', 'productUrl', 'retailer', 'brand', 'isAffiliate', 'outfitItems', 'createdAt'])
+        && isValidId(data.id)
+        && data.id == bookmarkId
+        && isValidId(data.userId)
+        && data.userId == userId
+        && data.userId == request.auth.uid
+        && data.type in ['product', 'outfit']
+        && isValidString(data.title, 1, 180)
+        && (!('subtitle' in data) || isValidString(data.subtitle, 0, 240))
+        && (!('priceText' in data) || isValidString(data.priceText, 0, 64))
+        && (!('imageUrl' in data) || isValidString(data.imageUrl, 0, 1024))
+        && (!('productUrl' in data) || isValidString(data.productUrl, 0, 1024))
+        && (!('retailer' in data) || isValidString(data.retailer, 0, 100))
+        && (!('brand' in data) || isValidString(data.brand, 0, 100))
+        && (!('isAffiliate' in data) || data.isAffiliate is bool)
+        && (!('outfitItems' in data) || isValidMapList(data.outfitItems, 8))
+        && data.createdAt is timestamp;
+    }
+
+    // =========================================================================
+    // Collection Match Rules
+    // =========================================================================
+    match /users/{userId} {
+      // Strictly owner-only PII access; no blanket listing on /users
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'photoURL', 'region', 'ageConfirmed18Plus', 'updatedAt']);
+      allow delete: if isValidId(userId) && isOwner(userId);
+
+      // Preferences subcollection
+      match /preferences/{prefId} {
+        allow get: if isValidId(userId) && isValidId(prefId) && prefId == 'profile' && isOwner(userId);
+        allow list: if isOwner(userId) && existing().userId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(prefId)
+          && prefId == 'profile'
+          && isOwner(userId)
+          && isValidUserPreferences(incoming(), userId)
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId)
+          && isValidId(prefId)
+          && prefId == 'profile'
+          && isOwner(userId)
+          && isValidUserPreferences(incoming(), userId)
+          && incoming().userId == existing().userId
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['preferredStyles', 'preferredColors', 'likedBrands', 'dislikedBrands', 'genderFocus', 'lifestyle', 'budgetTier', 'notes', 'updatedAt']);
+        allow delete: if isValidId(userId) && isValidId(prefId) && isOwner(userId);
+      }
+
+      // Conversations subcollection
+      match /conversations/{conversationId} {
+        allow get: if isValidId(userId) && isValidId(conversationId) && isOwner(userId);
+        allow list: if isOwner(userId) && existing().userId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(conversationId)
+          && isOwner(userId)
+          && isValidConversation(incoming(), userId, conversationId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId)
+          && isValidId(conversationId)
+          && isOwner(userId)
+          && isValidConversation(incoming(), userId, conversationId)
+          && incoming().id == existing().id
+          && incoming().userId == existing().userId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'lastMessagePreview', 'messageCount', 'updatedAt']);
+        allow delete: if isValidId(userId) && isValidId(conversationId) && isOwner(userId);
+
+        // Messages subcollection (Master Gate checks parent conversation)
+        match /messages/{messageId} {
+          allow get: if isValidId(userId) && isValidId(conversationId) && isValidId(messageId) && isOwner(userId);
+          allow list: if isOwner(userId) && existing().userId == request.auth.uid;
+          allow create: if isValidId(userId)
+            && isValidId(conversationId)
+            && isValidId(messageId)
+            && isOwner(userId)
+            && isValidMessage(incoming(), userId, conversationId, messageId)
+            && incoming().createdAt == request.time
+            && exists(/databases/$(database)/documents/users/$(userId)/conversations/$(conversationId))
+            && get(/databases/$(database)/documents/users/$(userId)/conversations/$(conversationId)).data.userId == request.auth.uid;
+          allow update: if isValidId(userId)
+            && isValidId(conversationId)
+            && isValidId(messageId)
+            && isOwner(userId)
+            && isValidMessage(incoming(), userId, conversationId, messageId)
+            && incoming().id == existing().id
+            && incoming().conversationId == existing().conversationId
+            && incoming().userId == existing().userId
+            && incoming().createdAt == existing().createdAt
+            && incoming().diff(existing()).affectedKeys().hasOnly(['feedbackApplied']);
+          allow delete: if isValidId(userId) && isValidId(conversationId) && isValidId(messageId) && isOwner(userId);
+        }
+      }
+
+      // Bookmarks subcollection
+      match /bookmarks/{bookmarkId} {
+        allow get: if isValidId(userId) && isValidId(bookmarkId) && isOwner(userId);
+        allow list: if isOwner(userId) && existing().userId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(bookmarkId)
+          && isOwner(userId)
+          && isValidBookmark(incoming(), userId, bookmarkId)
+          && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(bookmarkId) && isOwner(userId);
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Wearly — Your AI Style Buddy",
+  "description": "AI-powered conversational fashion intelligence platform for outfit recommendations, visual style analysis, and transparent shopping discovery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
